@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="Catch glowing fireflies in a peaceful nighttime meadow.">
+  <title>G0120 – Firefly Catch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div class="brand">
+        <p class="eyebrow">G0120 · A little midnight adventure</p>
+        <h1>Firefly <span>Catch</span></h1>
+      </div>
+      <div class="scoreboard" aria-label="Game status">
+        <div class="stat">
+          <span class="stat-label">Caught</span>
+          <span class="stat-value" id="score">00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timer">50</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Chances</span>
+          <span class="stat-value lives" id="lives" aria-label="3 chances">♥ ♥ ♥</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="level-strip" aria-label="Current level">
+      <div class="level-identity">
+        <span class="level-kicker" id="level-number">LEVEL 1 / 5</span>
+        <h2 id="level-name">Moonlit Meadow</h2>
+      </div>
+      <div class="level-detail">
+        <span>Firefly goal</span>
+        <strong id="level-progress">0 / 6</strong>
+        <div class="progress-track" id="level-progress-track" role="progressbar" aria-label="Level firefly target" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <div class="progress-fill" id="level-progress-fill"></div>
+        </div>
+      </div>
+      <div class="level-detail hazard-total">
+        <span>Hazards</span>
+        <strong id="hazard-count">0</strong>
+      </div>
+    </section>
+
+    <section class="game-card" aria-label="Firefly Catch game">
+      <canvas id="game-canvas" aria-label="Nighttime meadow game. Move with the arrow keys, WASD, or mouse to catch fireflies.">
+        Your browser does not support HTML Canvas.
+      </canvas>
+      <div class="canvas-hint" id="game-message" aria-live="polite">
+        <span class="hint-sparkle" aria-hidden="true">✦</span>
+        <span>Keys, mouse, or touch pad to wander</span>
+      </div>
+      <div class="level-banner" id="level-banner" aria-live="assertive" hidden>
+        <span class="level-kicker" id="level-banner-number">LEVEL 1</span>
+        <h2 id="level-banner-name">Moonlit Meadow</h2>
+        <p>Catch <strong id="level-banner-target">6</strong> fireflies</p>
+        <div class="level-banner-details">
+          <span id="level-banner-time">50 seconds</span>
+          <span id="level-banner-hazards">0 hazards</span>
+        </div>
+      </div>
+      <div class="pause-overlay" id="pause-overlay" hidden>
+        <h2>Paused</h2>
+        <p>Take a breath. Your meadow is waiting.</p>
+      </div>
+      <div class="state-overlay" id="state-overlay" aria-live="assertive" hidden>
+        <span class="level-kicker" id="state-kicker">G0120 · FIREFLY CATCH</span>
+        <h2 id="state-title">Level Complete</h2>
+        <p id="state-detail"></p>
+      </div>
+    </section>
+
+    <div class="game-actions" aria-label="Game controls">
+      <button class="action-button" id="pause-button" type="button">Pause</button>
+      <button class="action-button" id="resume-button" type="button" hidden>Resume</button>
+      <button class="action-button action-primary" id="next-level-button" type="button" hidden>Next Level</button>
+      <button class="action-button" id="restart-button" type="button">Restart</button>
+      <button class="action-button action-primary" id="play-again-button" type="button" hidden>Play Again</button>
+      <button class="action-button sound-button" id="sound-button" type="button" aria-pressed="true" aria-label="Turn sound off">Sound On</button>
+    </div>
+
+    <nav class="touch-controls" aria-label="Touch movement controls">
+      <button class="move-button move-up" type="button" data-direction="up" aria-label="Move up">↑</button>
+      <button class="move-button move-left" type="button" data-direction="left" aria-label="Move left">←</button>
+      <button class="move-button move-down" type="button" data-direction="down" aria-label="Move down">↓</button>
+      <button class="move-button move-right" type="button" data-direction="right" aria-label="Move right">→</button>
+    </nav>
+
+    <footer class="game-footer">
+      <p>Catch the lights before they drift away <span aria-hidden="true">✧</span></p>
+      <p class="controls-note">Move with WASD, arrows, mouse, or touch pad · P / Esc to pause</p>
+    </footer>
+  </main>
+</body>
+</html>
